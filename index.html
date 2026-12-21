@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web PDF Tool</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <h1 class="app-title">Web PDF Tool</h1>
+    </div>
+  </header>
+
+  <main class="app-container container">
+    <aside class="sidebar">
+      <div class="toolbar">
+        <button type="button" class="btn btn-primary" id="btn-open">
+          <span class="icon">&#128194;</span> Mở file PDF
+        </button>
+        <input type="file" id="file-input" accept="application/pdf" hidden>
+
+        <div class="toolbar-separator"></div>
+
+        <button type="button" class="btn btn-secondary" id="btn-zoom-in" disabled>
+          <span class="icon">&#128727;</span> Phóng to
+        </button>
+        <button type="button" class="btn btn-secondary" id="btn-zoom-out" disabled>
+          <span class="icon">&#128728;</span> Thu nhỏ
+        </button>
+        <button type="button" class="btn btn-secondary" id="btn-fit" disabled>
+          <span class="icon">&#128205;</span> fit
+        </button>
+
+        <div class="toolbar-separator"></div>
+
+        <button type="button" class="btn btn-secondary" id="btn-prev" disabled>
+          <span class="icon">&#9664;</span> Trang trước
+        </button>
+        <button type="button" class="btn btn-secondary" id="btn-next" disabled>
+          <span class="icon">&#9654;</span> Trang sau
+        </button>
+
+        <div class="toolbar-separator"></div>
+
+        <button type="button" class="btn btn-secondary" id="btn-download" disabled>
+          <span class="icon">&#128465;</span> Tải xuống
+        </button>
+      </div>
+
+      <div class="page-info" id="page-info">
+        Trang <span id="current-page">1</span> / <span id="total-pages">0</span>
+      </div>
+    </aside>
+
+    <section class="viewer-area">
+      <div class="loading-overlay" id="loading-overlay">
+        <div class="spinner"></div>
+        <p id="loading-text">Đang xử lý PDF...</p>
+      </div>
+
+      <div class="page-container" id="page-container">
+        <canvas id="pdf-canvas"></canvas>
+        <div class="no-file" id="no-file">
+          <p>Chưa có file PDF nào được mở</p>
+          <p class="hint">Nhấn "Mở file PDF" để bắt đầu</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/worker.js" type="module"></script>
+</body>
+</html>
