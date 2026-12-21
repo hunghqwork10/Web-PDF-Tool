@@ -1,6 +1,10 @@
 node_modules/
 dist/
 build/
+out/
+third_party/
 *.log
 .DS_Store
 Thumbs.db
+web/wasm/*.wasm
+web/wasm/*.js
