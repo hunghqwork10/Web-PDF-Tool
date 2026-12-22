@@ -3,6 +3,7 @@ dist/
 build/
 out/
 third_party/
+.vscode/
 *.log
 .DS_Store
 Thumbs.db
